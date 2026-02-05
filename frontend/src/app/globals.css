@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #f4e4c1;
+  --color-parchment-dark: #d4c4a1;
+  --color-ink: #2c1810;
+  --color-ink-light: #5c4030;
+  --color-crimson: #8b1a1a;
+  --color-crimson-light: #c44040;
+  --color-gold: #c9a84c;
+  --color-gold-dim: #8b7635;
+  --color-emerald: #2d6b4e;
+  --color-shadow: #1a1214;
+  --color-shadow-light: #2a2024;
+  --color-shadow-medium: #3a3034;
+
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-body: "Crimson Text", "Georgia", serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-shadow);
+    color: var(--color-parchment);
+    font-family: var(--font-body);
+  }
+}
+
+/* Scrollbar styling for the fantasy theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-shadow-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-dim);
+}
+
+/* Dice roll animation */
+@keyframes dice-roll {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.2); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px var(--color-gold-dim); }
+  50% { box-shadow: 0 0 20px var(--color-gold); }
+}
+
+.animate-dice-roll {
+  animation: dice-roll 0.6s ease-in-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
